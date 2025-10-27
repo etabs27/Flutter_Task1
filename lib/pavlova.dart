@@ -8,20 +8,21 @@ class Pavlova extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         title: const Text('Tabell_Activity 1'),
+        backgroundColor: Colors.pinkAccent,
       ),
-      body: SingleChildScrollView( // ✅ Added to prevent overflow
+      body: SingleChildScrollView( // ✅ makes the content scrollable
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            // ✅ Image kept same but given a fixed height to avoid overflow
+            // ✅ Responsive image with fixed height
             Image.asset(
               'assets/pavlova1.jpg',
-              fit: BoxFit.cover,
-              height: 250,
               width: double.infinity,
+              height: 250,
+              fit: BoxFit.cover,
             ),
 
-            // ✅ Your original content preserved
+            // ✅ Content section
             Padding(
               padding: const EdgeInsets.all(16.0),
               child: Column(
@@ -30,23 +31,28 @@ class Pavlova extends StatelessWidget {
                   const Text(
                     'Strawberry Pavlova',
                     style: TextStyle(
-                      fontSize: 24,
+                      fontSize: 26,
                       fontWeight: FontWeight.bold,
                     ),
                   ),
                   const SizedBox(height: 8),
+
                   const Text(
                     'Pavlova is a meringue-based dessert named after the Russian ballerina Anna Pavlova. '
-                    'Pavlova features a crisp crust and soft, light inside, topped with fruit and whipped cream.',
+                    'It features a crisp crust and soft, light inside, topped with fruit and whipped cream.',
                     style: TextStyle(
                       fontSize: 14,
-                      color: Colors.black,
+                      color: Colors.black87,
                       height: 1.5,
                     ),
                   ),
-                  const SizedBox(height: 12),
+                  const SizedBox(height: 16),
+
+                  // ✅ Center rating row
                   Center(child: buildRatingRow()),
                   const SizedBox(height: 24),
+
+                  // ✅ Row of icon tabs
                   buildRowTab(),
                 ],
               ),
@@ -57,7 +63,7 @@ class Pavlova extends StatelessWidget {
     );
   }
 
-  
+  // ⭐ Rating row (stars + review text)
   Widget buildRatingRow() => Row(
         mainAxisSize: MainAxisSize.min,
         children: [
@@ -66,8 +72,8 @@ class Pavlova extends StatelessWidget {
               5,
               (index) => Icon(
                 index < 3 ? Icons.star : Icons.star_border,
-                color: Colors.yellow,
-                size: 20,
+                color: Colors.yellow[700],
+                size: 22,
               ),
             ),
           ),
@@ -82,37 +88,37 @@ class Pavlova extends StatelessWidget {
         ],
       );
 
-  
+  // ⏱ Icon + Label + Value tab
   Widget buildIconTab(IconData icon, String label, String value) => Column(
         children: [
-          Icon(icon, color: Colors.yellow, size: 28),
+          Icon(icon, color: Colors.pinkAccent, size: 30),
           const SizedBox(height: 4),
           Text(
             label,
             style: const TextStyle(
               fontWeight: FontWeight.bold,
               color: Colors.black,
-              fontSize: 12,
+              fontSize: 13,
             ),
           ),
-          const SizedBox(height: 4),
+          const SizedBox(height: 2),
           Text(
             value,
             style: const TextStyle(
-              color: Colors.black,
+              color: Colors.black54,
               fontSize: 13,
             ),
           ),
         ],
       );
 
-  
+  // 🍽 Row of all info tabs (Prep, Cook, Feeds)
   Widget buildRowTab() => Row(
         mainAxisAlignment: MainAxisAlignment.spaceEvenly,
         children: [
           buildIconTab(Icons.timer_outlined, "PREP", "25 min"),
           buildIconTab(Icons.restaurant, "COOK", "1 hr"),
-          buildIconTab(Icons.people_alt_outlined, "FEEDS", "4-6 hrs"),
+          buildIconTab(Icons.people_alt_outlined, "FEEDS", "4–6"),
         ],
       );
 }
